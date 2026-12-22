@@ -1,0 +1,5 @@
+/leak-guard
+/dist/
+*.exe
+*.test
+*.out
