@@ -55,7 +55,7 @@ Placeholders (`your-api-key`, `${TOKEN}`, `os.environ[...]`) are skipped. Secret
 
 ## Why it is fast
 
-Most lines have no secret, so the work is in rejecting them quickly. Every rule has one or more plain keywords (`akia`, `ghp_`, `://`) and the regular expression only runs when a keyword is in the line. Files are read by one worker per CPU. On my test machine with 2 cores, 1,324 files of the Python library take about 0.6 seconds. A normal project is done before you notice.
+Most lines have no secret, so the work is in rejecting them quickly. Every rule has one or more plain keywords (`akia`, `ghp_`, `://`) and the regular expression only runs when a keyword is in the line. Files are read by one worker per CPU. On a machine with 2 cores, 1,324 files of the Python library take about 0.6 seconds. A normal project is done before you notice.
 
 Git output is read as a stream, so `history` does not need much memory on large repos.
 
@@ -68,7 +68,7 @@ Git output is read as a stream, so `history` does not need much memory on large 
 | Own rules by config | no | no | yes |
 | Good for | quick hook without Python | Python projects, `pre-commit` framework | teams that need everything |
 
-secret-guard is my other project. I wrote this one to learn Go and to see how small and fast such a tool can be. For a company, take gitleaks.
+secret-guard is my other project. This one is in Go, as a single small and fast binary. For a company, take gitleaks.
 
 ## Limitations
 
